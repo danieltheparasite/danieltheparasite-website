@@ -1,8 +1,12 @@
+import { Download } from "lucide-react"
+
 const links = [
-  { href: "#showcase", label: "Showcase" },
-  { href: "#activity", label: "Activity" },
-  { href: "#moments", label: "Moments" },
-  { href: "#contact", label: "Elsewhere" },
+  { href: "#stack", label: "Stack", mobile: false },
+  { href: "#showcase", label: "Showcase", mobile: false },
+  { href: "#activity", label: "Activity", mobile: false },
+  { href: "#moments", label: "Moments", mobile: false },
+  { href: "#education", label: "Education", mobile: false },
+  { href: "#contact", label: "Elsewhere", mobile: true },
 ]
 
 export function SiteHeader() {
@@ -13,13 +17,23 @@ export function SiteHeader() {
           Daniel Robinson
         </a>
         <ul className="m-0 flex list-none items-center gap-4 p-0 text-[14px] sm:gap-7">
-          {links.map((l, i) => (
-            <li key={l.href} className={i === 1 || i === 2 ? "hidden sm:block" : ""}>
+          {links.map((l) => (
+            <li key={l.href} className={l.mobile ? "" : "hidden md:block"}>
               <a href={l.href} className="text-muted-foreground transition-colors hover:text-brand focus-visible:text-brand">
                 {l.label}
               </a>
             </li>
           ))}
+          <li>
+            <a
+              href="/Daniel_Robinson_Resume.pdf"
+              download="Daniel_Robinson_Resume.pdf"
+              className="inline-flex h-8 items-center gap-1.5 rounded-full border border-border px-3.5 text-foreground transition-colors hover:border-brand hover:text-brand focus-visible:border-brand focus-visible:text-brand"
+            >
+              <Download aria-hidden className="size-3.5" />
+              Résumé
+            </a>
+          </li>
         </ul>
       </nav>
     </header>

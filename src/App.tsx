@@ -4,10 +4,13 @@ import { SiteHeader } from "@/components/site-header"
 import { MoodDock } from "@/components/mood-dock"
 import { Hero } from "@/components/hero"
 import { About } from "@/components/about"
+import { Stack } from "@/components/stack"
 import { Rift } from "@/components/rift"
 import { Activity } from "@/components/activity"
 import { Solving } from "@/components/solving"
 import { Moments } from "@/components/moments"
+import { Education } from "@/components/education"
+import { Beyond } from "@/components/beyond"
 import { OffTheClock } from "@/components/off-the-clock"
 import { Contact } from "@/components/contact"
 
@@ -20,10 +23,13 @@ export default function App() {
       <main>
         <Hero />
         <About />
+        <Stack />
         <Rift />
         <Activity />
         <Solving />
         <Moments />
+        <Education />
+        <Beyond />
         <OffTheClock />
         <Contact />
       </main>

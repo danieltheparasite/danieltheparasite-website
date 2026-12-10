@@ -3,6 +3,11 @@ import { Section, SectionHead } from "@/components/section"
 
 const ITEMS = [
   {
+    title: "IEEE ComSoc and IEEE RAS",
+    meta: "VIT Chennai chapters, 2026 to present",
+    body: "In my first year at VIT Chennai I joined both the IEEE Communications Society and the IEEE Robotics and Automation Society clubs.",
+  },
+  {
     title: "MLH hackathons",
     meta: "Several events, most recently on 5 October 2026",
     body: "I've taken part in several Major League Hacking hackathons. The latest was Hacktoberfest Hack Day Chennai × Android Club VITC, where I built the Argument Steelman Engine with a team.",
@@ -39,7 +44,7 @@ function Certificate() {
 export function Moments() {
   return (
     <Section id="moments" mood="ember">
-      <SectionHead title="Hackathons, CTFs and workshops.">The places I go to build fast, break things and learn from people who do it better.</SectionHead>
+      <SectionHead title="Clubs, hackathons, CTFs and workshops.">The places I go to build fast, break things and learn from people who do it better.</SectionHead>
       <div className="grid items-start gap-12 md:grid-cols-[1fr_minmax(0,26rem)] md:gap-16 lg:grid-cols-[1fr_minmax(0,30rem)]">
         <ul className="m-0 list-none border-t border-border p-0 md:order-1">
           {ITEMS.map((it) => (

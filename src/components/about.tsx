@@ -4,6 +4,7 @@ import { FACES, faceSrc } from "@/lib/moods"
 
 const FACTS: { k: string; v: string }[] = [
   { k: "Studying", v: "B.Tech, Computer Science and Engineering at VIT Chennai" },
+  { k: "Born", v: "18 June 2008" },
   { k: "Languages", v: "Python, JavaScript, HTML, CSS" },
   { k: "Building", v: "Web apps, simulations, retrieval-augmented assistants" },
   { k: "Tools", v: "Node.js, Git, GitHub" },
