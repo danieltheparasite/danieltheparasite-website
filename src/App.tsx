@@ -11,6 +11,8 @@ import { Solving } from "@/components/solving"
 import { Moments } from "@/components/moments"
 import { Education } from "@/components/education"
 import { Beyond } from "@/components/beyond"
+import { Process } from "@/components/process"
+import { Questions } from "@/components/questions"
 import { OffTheClock } from "@/components/off-the-clock"
 import { Contact } from "@/components/contact"
 
@@ -31,6 +33,8 @@ export default function App() {
         <Education />
         <Beyond />
         <OffTheClock />
+        <Process />
+        <Questions />
         <Contact />
       </main>
       <MoodDock />

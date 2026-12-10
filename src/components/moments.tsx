@@ -1,5 +1,6 @@
 import * as React from "react"
 import { Section, SectionHead } from "@/components/section"
+import { Tape } from "@/components/tape"
 
 const ITEMS = [
   {
@@ -27,7 +28,8 @@ function Certificate() {
     el.style.transform = `perspective(1000px) rotateY(${(x * 12).toFixed(2)}deg) rotateX(${(-y * 12).toFixed(2)}deg) scale(1.02)`
   }
   return (
-    <figure className="m-0">
+    <figure className="relative m-0">
+      <Tape className="-top-3 right-8 z-10 rotate-3" />
       <div
         ref={ref}
         onPointerMove={move}

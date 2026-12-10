@@ -70,3 +70,7 @@ How it behaves:
 | Piano, editorial team, web-design earnings | `src/components/beyond.tsx` |
 | Email address (click to copy) and the résumé button | `src/components/contact.tsx` |
 | Résumé file served by the download buttons | `public/Daniel_Robinson_Resume.pdf` (replace it, keep the name) |
+| Hero badge ("Open to internships and projects") | `src/components/hero.tsx` |
+| Process steps | `src/components/process.tsx` |
+| Questions and answers | `src/components/questions.tsx` |
+| Character-sheet rows (Good at, Draws, Open to…) | `FACTS` in `src/components/about.tsx` |

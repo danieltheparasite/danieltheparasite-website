@@ -1,6 +1,7 @@
 import * as React from "react"
 import { TiltedGridHero } from "@/components/ui/tilted-grid-hero"
 import { FACES, faceSrc } from "@/lib/moods"
+import { CopyEmail } from "@/components/copy-email"
 
 const IMAGES = FACES.map((f) => ({ src: faceSrc(f.slug), alt: f.label }))
 
@@ -59,6 +60,19 @@ export function Hero() {
             <p className="hero-fade mt-2 font-engraved text-[clamp(1.05rem,2.4vw,1.5rem)] italic text-muted-foreground">
               Computer science student at VIT Chennai
             </p>
+            <div className="hero-fade mt-5 flex flex-wrap items-center gap-3">
+              <a
+                href="#write"
+                className="inline-flex items-center gap-2.5 rounded-full border border-border bg-background/60 px-4 py-1.5 text-[14px] backdrop-blur transition-colors hover:border-brand hover:text-brand focus-visible:border-brand focus-visible:text-brand"
+              >
+                <span aria-hidden className="relative flex size-2">
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-60 motion-reduce:hidden" />
+                  <span className="relative inline-flex size-2 rounded-full bg-brand" />
+                </span>
+                Open to internships and projects
+              </a>
+              <CopyEmail variant="chip" />
+            </div>
           </div>
 
           <div className="hero-fade mx-auto grid w-full max-w-6xl items-end gap-5 md:grid-cols-[minmax(0,34rem)_auto] md:justify-between">

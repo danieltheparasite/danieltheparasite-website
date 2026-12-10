@@ -1,14 +1,18 @@
 import * as React from "react"
 import { Section, SectionHead } from "@/components/section"
 import { FACES, faceSrc } from "@/lib/moods"
+import { Tape } from "@/components/tape"
 
 const FACTS: { k: string; v: string }[] = [
   { k: "Studying", v: "B.Tech, Computer Science and Engineering at VIT Chennai" },
   { k: "Born", v: "18 June 2008" },
+  { k: "Good at", v: "Making things look good. UI and UX design is where I'm strongest." },
   { k: "Languages", v: "Python, JavaScript, HTML, CSS" },
   { k: "Building", v: "Web apps, simulations, retrieval-augmented assistants" },
   { k: "Tools", v: "Node.js, Git, GitHub" },
+  { k: "Draws", v: "Faces, on my phone. They're all over this site." },
   { k: "Outside code", v: "Editorial team at school. Piano, Grade 5 with Trinity College London." },
+  { k: "Open to", v: "Internships and projects." },
 ]
 
 function Portrait() {
@@ -37,6 +41,7 @@ function Portrait() {
     <figure className="m-0 mx-auto w-full max-w-[19rem] md:mx-0">
       <div className="relative">
         <div aria-hidden className="hatch absolute inset-0 translate-x-3 translate-y-3 rounded-sm text-brand/40" />
+        <Tape className="-top-3 left-6 -rotate-6" />
         <button
           ref={ref}
           type="button"

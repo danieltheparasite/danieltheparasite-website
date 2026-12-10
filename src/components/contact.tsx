@@ -1,8 +1,7 @@
-import * as React from "react"
-import { ArrowUpRight, Check, Copy, Download } from "lucide-react"
+import { ArrowUpRight, Download } from "lucide-react"
 import { Section } from "@/components/section"
+import { CopyEmail } from "@/components/copy-email"
 
-const EMAIL = "v.danielrobinson@proton.me"
 export const RESUME_HREF = "/Daniel_Robinson_Resume.pdf"
 
 const LINKS = [
@@ -15,61 +14,6 @@ const LINKS = [
   { name: "Daniel, official", handle: "danieltheparasite.carrd.co", href: "https://danieltheparasite.carrd.co/" },
   { name: "Daniel in denial", handle: "danielindenial.carrd.co", href: "https://danielindenial.carrd.co/" },
 ]
-
-/** Click to copy the address. Falls back to an old-style copy, and then to asking the visitor to select it. */
-function CopyEmail() {
-  const [state, setState] = React.useState<"idle" | "copied" | "failed">("idle")
-  const timer = React.useRef<number>(undefined)
-  React.useEffect(() => () => window.clearTimeout(timer.current), [])
-
-  const copy = async () => {
-    let ok = false
-    try {
-      await navigator.clipboard.writeText(EMAIL)
-      ok = true
-    } catch {
-      try {
-        const ta = document.createElement("textarea")
-        ta.value = EMAIL
-        ta.setAttribute("readonly", "")
-        ta.style.cssText = "position:fixed;top:0;left:0;opacity:0"
-        document.body.appendChild(ta)
-        ta.select()
-        ok = document.execCommand("copy")
-        ta.remove()
-      } catch {
-        ok = false
-      }
-    }
-    setState(ok ? "copied" : "failed")
-    window.clearTimeout(timer.current)
-    timer.current = window.setTimeout(() => setState("idle"), 2400)
-  }
-
-  return (
-    <button
-      type="button"
-      onClick={copy}
-      aria-label={`Copy my email address, ${EMAIL}`}
-      className="group block w-full cursor-pointer border-0 bg-transparent p-0 text-left text-foreground"
-    >
-      <span className="block break-all font-engraved text-[clamp(1.55rem,4.6vw,2.9rem)] italic leading-tight transition-colors duration-300 group-hover:text-brand group-focus-visible:text-brand">{EMAIL}</span>
-      <span aria-live="polite" className="mt-3 inline-flex items-center gap-2 text-[14px] text-muted-foreground transition-colors group-hover:text-foreground">
-        {state === "copied" ? (
-          <>
-            <Check aria-hidden className="size-4 text-brand" /> Copied to your clipboard
-          </>
-        ) : state === "failed" ? (
-          <>Your browser blocked copying. Select the address above.</>
-        ) : (
-          <>
-            <Copy aria-hidden className="size-4" /> Click to copy
-          </>
-        )}
-      </span>
-    </button>
-  )
-}
 
 export function ResumeButton({ className = "" }: { className?: string }) {
   return (
@@ -91,7 +35,7 @@ export function Contact() {
         Today I step on grass. Later I shall step on mountains and rivers.
       </blockquote>
 
-      <div className="mt-16 grid gap-8 border-t border-border pt-10 md:grid-cols-[1fr_auto] md:items-end md:gap-12">
+      <div id="write" className="mt-16 scroll-mt-28 grid gap-8 border-t border-border pt-10 md:grid-cols-[1fr_auto] md:items-end md:gap-12">
         <div>
           <h2 className="m-0 mb-4 font-engraved text-[1.6rem] font-normal">Write to me</h2>
           <CopyEmail />
