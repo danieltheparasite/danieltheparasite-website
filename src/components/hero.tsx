@@ -20,7 +20,7 @@ function Name({ text }: { text: string }) {
   return (
     <h1
       aria-label={text}
-      className="m-0 font-blackletter text-[clamp(3.1rem,12.5vw,8.5rem)] font-bold leading-[0.98] tracking-[-0.01em] text-foreground [text-shadow:0_0_60px_color-mix(in_oklab,var(--accent)_45%,transparent)]"
+      className="m-0 font-engraved text-[clamp(3.1rem,12.5vw,8.5rem)] font-normal leading-[0.98] tracking-[-0.01em] text-foreground [text-shadow:0_0_60px_color-mix(in_oklab,var(--accent)_45%,transparent)]"
     >
       {text.split(" ").map((word, w) => (
         <React.Fragment key={w}>
