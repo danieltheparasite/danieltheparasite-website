@@ -30,7 +30,7 @@ Résumé: replace `public/Daniel_Robinson_Resume.pdf`, keep the name.
 | LeetCode character sheet | `src/components/LeetCode.tsx` |
 | Theme stones | `src/components/Themes.tsx` |
 | Surveillance mode (REC button) | `src/components/Surveillance.tsx` |
-| Secrets: real-time sign, 4 taps on the name, 5 taps on the countdown | `RealTime.tsx`, `src/use-taps.ts` |
+| Secrets: poster links, 4 taps on the name, 5 taps on the countdown | `src/components/Room.tsx`, `src/use-taps.ts` |
 | The crack | `src/components/Rift.tsx` |
 | Colours and layout | `src/index.css` |
 

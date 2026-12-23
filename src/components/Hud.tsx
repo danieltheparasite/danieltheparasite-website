@@ -39,12 +39,13 @@ function Dialogue({ text }: { text: string }) {
   )
 }
 
-export function Hud({ label, title, hello, name, role, portrait, items, tabs = [], footer }: {
+export function Hud({ label, title, hello, name, role, status, portrait, items, tabs = [], footer }: {
   label: string
   title: string
   hello: string
   name: string
   role: string
+  status?: string
   portrait: string
   items: Item[]
   tabs?: { label: string; body: React.ReactNode }[]
@@ -90,7 +91,7 @@ export function Hud({ label, title, hello, name, role, portrait, items, tabs = [
         <div>
           <b>{name}</b>
           <span>{role}</span>
-          <ChennaiClock />
+          {status ? <p className="status">{status}</p> : <ChennaiClock />}
         </div>
       </div>
 

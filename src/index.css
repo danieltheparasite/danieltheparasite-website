@@ -426,10 +426,6 @@ body { font-variant-ligatures: no-common-ligatures; }
 @media (max-width: 720px) { .arena { grid-template-columns: minmax(0, 1fr); } .tree li { grid-template-columns: 6.5rem 1fr 2rem; } }
 
 /* ---------- real-time sign ---------- */
-.egg-sign { border: 0; background: none; padding: 0; cursor: pointer; }
-.egg-sign > span { position: absolute; inset: -4px; display: grid; place-content: center; gap: 2px; background: oklch(from #0a0201 l c calc(h + var(--turn))); color: #ff6a10; text-shadow: 0 0 10px #ff4400; font-family: var(--game); }
-.egg-sign b { font-weight: 400; font-size: clamp(1.3rem, 3vw, 2.4rem); line-height: 1; }
-.egg-sign small { font-size: .85rem; }
 
 /* ---------- themes ---------- */
 .room-tint { position: absolute; inset: 0; mix-blend-mode: color; background: oklch(from #c02a41 l c calc(h + var(--turn))); opacity: 0; transition: opacity .5s; }
@@ -478,44 +474,35 @@ html[data-negative], html[data-negative] dialog { filter: invert(1); }
 .track span[data-low] { top: auto; bottom: 4px; }
 .page:has(.sheet) { max-height: none; overflow: visible; }
 
-/* ---------- theme picker, under the name ---------- */
+/* ---------- theme picker: a gold-trimmed pixel box holding five stones ---------- */
+.themes { pointer-events: auto; position: relative; display: inline-block; margin-top: 18px; padding: 8px 12px 12px; }
+.themes::before, .themes::after { content: ""; position: absolute; clip-path: var(--notch); }
+.themes::before { inset: 0; background: linear-gradient(#ffe3a1, #a97c31 45%, #6d4a17); }
+.themes::after { inset: 3px; background: linear-gradient(#24191c, #0f0a0c); box-shadow: inset 0 3px 0 rgba(255,255,255,.08); }
+.themes > * { position: relative; z-index: 1; }
+.hud .who .themes p { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 8px; max-width: none; font: 1.15rem/1 var(--game); font-style: normal; color: #e8c87c; text-shadow: 2px 2px 0 #000; }
+.themes p b { font-weight: 400; color: #fff; }
+.themes > div { display: flex; gap: 6px; }
+.themes button { --c: oklch(from #d52c46 l c calc(h + var(--swatch))); position: relative; display: grid; place-items: center; width: 44px; height: 46px; padding: 0; border: 0; background: none; }
+.themes button::before { content: ""; position: absolute; inset: 0; clip-path: var(--notch); background: #08050699; box-shadow: inset 0 3px 0 rgba(0,0,0,.6), inset 0 -3px 0 rgba(255,255,255,.09); }
+.themes svg { position: relative; width: 34px; height: 34px; transition: translate .12s steps(2); }
+.themes [data-k="O"] { fill: #0b0507; }
+.themes [data-k="H"] { fill: oklch(from var(--c) calc(l + .17) c h); }
+.themes [data-k="B"] { fill: var(--c); }
+.themes [data-k="D"] { fill: oklch(from var(--c) calc(l - .2) c h); }
+.themes [data-k="W"] { fill: #fff; }
+.themes button:hover svg { translate: 0 -3px; }
+.themes button[aria-pressed="true"]::before { background: linear-gradient(oklch(from var(--c) .34 c h), oklch(from var(--c) .18 c h)); box-shadow: inset 0 0 0 3px #fff; }
+.themes button[aria-pressed="true"] svg { animation: hover-gem 1s steps(1) infinite; filter: drop-shadow(0 0 6px var(--c)); }
+.themes button:focus-visible { outline: 2px solid var(--bone); outline-offset: 2px; }
+@keyframes hover-gem { 50% { translate: 0 -3px; } }
+@media (max-width: 720px), (max-height: 720px) { .themes { margin-top: 10px; padding: 6px 9px 9px; } .themes > div { gap: 5px; } .themes button { width: 37px; height: 38px; } .themes svg { width: 28px; height: 28px; } .hud .who .themes p { margin-bottom: 5px; font-size: 1rem; } }
+@media (prefers-reduced-motion: reduce) { .themes button svg { animation: none !important; } }
 
-/* ---------- theme reliquary: five enchanted stones in a gilded case ---------- */
-.themes { --on: oklch(from #c02a41 l c calc(h + var(--turn))); position: relative; pointer-events: auto; display: inline-block; margin-top: 16px; padding: 9px 14px 12px; font-family: var(--game);
-  background: radial-gradient(120% 90% at 50% 110%, oklch(from var(--on) l c h / .5), transparent 70%), repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 2px, transparent 2px 5px), linear-gradient(#241a20, #0a0608);
-  border: 1px solid #d9b56a; outline: 1px solid rgba(217,181,106,.45); outline-offset: 4px;
-  box-shadow: inset 0 0 0 3px #0a0608, inset 0 0 0 4px rgba(217,181,106,.5), 0 6px 0 rgba(0,0,0,.55), 0 0 26px oklch(from var(--on) l c h / .55); transition: box-shadow .5s; }
-.themes .corner { position: absolute; width: 9px; height: 9px; rotate: 45deg; background: linear-gradient(135deg, #ffedb8, #8d6425); box-shadow: 0 0 0 2px #0a0608, 0 0 8px rgba(255,214,130,.7); }
-.themes .corner.tl { left: -8px; top: -8px; } .themes .corner.tr { right: -8px; top: -8px; } .themes .corner.bl { left: -8px; bottom: -8px; } .themes .corner.br { right: -8px; bottom: -8px; }
-.hud .who .themes p { display: flex; align-items: center; gap: 8px; margin: 0 0 7px; max-width: none; font: 1.1rem/1 var(--game); font-style: normal; color: #d9b56a; text-shadow: none; }
-.themes p::after { content: "✦"; order: 1; font-size: .8rem; }
-.themes p span::before { content: "✦"; margin-right: 8px; font-size: .8rem; }
-.themes p span { flex: none; }
-.themes p b { flex: 1; order: 2; text-align: right; font-weight: 400; color: #fff2dc; text-shadow: 0 0 10px var(--on), 0 0 4px var(--on); animation: conjure .5s ease-out; }
-.themes > div { position: relative; display: flex; gap: 6px; }
-/* the gold thread the stones hang on */
-.themes > div::before { content: ""; position: absolute; left: 6px; right: 6px; top: 50%; height: 2px; background: linear-gradient(90deg, transparent, #d9b56a 15% 85%, transparent); box-shadow: 0 0 6px rgba(255,214,130,.6); }
-.themes button { --c: oklch(from #c02a41 l c calc(h + var(--swatch))); position: relative; width: 46px; height: 46px; padding: 0; border: 0; background: none; border-radius: 50%; filter: drop-shadow(0 3px 2px rgba(0,0,0,.7)) drop-shadow(0 0 4px oklch(from var(--c) l c h / .6)); transition: translate .18s, scale .18s, filter .25s; }
-.themes svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.themes .setting { fill: #8d6425; stroke: #ffe3a1; stroke-width: 1.2; }
-.themes .stone { fill: var(--c); }
-.themes .table { fill: oklch(from var(--c) calc(l * .62) c h); stroke: rgba(255,255,255,.45); stroke-width: .8; }
-.themes .sigil { fill: #fff6e2; filter: drop-shadow(0 0 2px #fff6e2); }
-.themes .prong { fill: #ffe9b0; stroke: #6d4a17; stroke-width: .8; }
-.themes .runes { fill: none; stroke: oklch(from var(--c) calc(l + .25) c h); stroke-width: 1.4; stroke-dasharray: 1 3 5 3 2 4; opacity: 0; transform-origin: center; }
-.themes button:hover { translate: 0 -4px; filter: drop-shadow(0 6px 3px rgba(0,0,0,.6)) drop-shadow(0 0 9px var(--c)) brightness(1.15); }
-.themes button:hover .runes { opacity: .6; animation: turn 9s linear infinite; }
-.themes button:active { scale: .92; }
-.themes button[aria-pressed="true"] { translate: 0 -4px; scale: 1.12; animation: aura 2.4s ease-in-out infinite; }
-.themes button[aria-pressed="true"] .runes { opacity: 1; animation: turn 7s linear infinite; }
-.themes button[aria-pressed="true"]::before, .themes button[aria-pressed="true"]::after { content: "✦"; position: absolute; color: #fff6e2; text-shadow: 0 0 6px var(--c), 0 0 3px #fff; font-size: 11px; line-height: 1; animation: twinkle 1.8s ease-in-out infinite; }
-.themes button[aria-pressed="true"]::before { right: -2px; top: -3px; }
-.themes button[aria-pressed="true"]::after { left: 0; bottom: -2px; font-size: 8px; animation-delay: .9s; }
-.themes button:focus-visible { outline: 2px solid #ffe3a1; outline-offset: 2px; }
-@keyframes turn { to { rotate: 1turn; } }
-@keyframes aura { 0%, 100% { filter: drop-shadow(0 0 5px var(--c)) drop-shadow(0 0 2px #fff2dc); } 50% { filter: drop-shadow(0 0 13px var(--c)) drop-shadow(0 0 4px #fff2dc); } }
-@keyframes twinkle { 0%, 100% { opacity: .2; scale: .6; } 50% { opacity: 1; scale: 1.15; } }
-@keyframes conjure { from { opacity: 0; letter-spacing: .3em; } }
-@media (max-width: 720px) { .themes { margin-top: 10px; padding: 6px 10px 8px; } .themes button { width: 38px; height: 38px; } .hud .who .themes p { margin-bottom: 4px; font-size: 1rem; } }
-@media (max-height: 720px) { .themes { margin-top: 10px; padding: 6px 12px 8px; } .themes button { width: 38px; height: 38px; } .hud .who .themes p { margin-bottom: 4px; } }
-@media (prefers-reduced-motion: reduce) { .themes button[aria-pressed="true"] { filter: drop-shadow(0 0 10px var(--c)); } }
+.status { display: flex; align-items: center; gap: 7px; margin-top: 4px; font: 1.05rem/1.05 var(--pix); color: #7dffb4; }
+.status::before { content: ""; flex: none; width: 7px; height: 7px; background: currentColor; box-shadow: 0 0 8px currentColor; }
+.hidden-note { color: var(--dim); margin: 24px 0 0; }
+
+.hud .who p.status-m { display: none; }
+@media (max-width: 720px) { .hud .who p.status-m { display: flex; margin-top: 6px; color: #7dffb4; } }
+@media (max-width: 720px) { .rift h2 { top: 22%; } }

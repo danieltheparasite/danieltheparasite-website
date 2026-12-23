@@ -49,15 +49,6 @@ export const EDUCATION = [
   { when: "Until 2020", school: "Podar International School, Nerul", what: "Up to Grade 6" },
 ]
 
-export const PROJECTS = [
-  { name: "Argument Steelman Engine", stack: "Next.js, TypeScript, Gemma, Zod", what: "Team hackathon build that strengthens or counters a claim in stages, scoring each one and flagging fallacies.", link: "https://argument-steelman-engine.vercel.app", label: "Live demo" },
-  { name: "BB84 Rx", stack: "React, Three.js, Vite", what: "Quantum key distribution simulation for pharmaceutical data, with interception detection and AES-GCM.", link: "https://bb84-beta.vercel.app", label: "Live demo" },
-  { name: "Quantum Coin Lab", stack: "JavaScript, Python, NumPy", what: "Interactive 3D walkthrough of an 8-qubit quantum coin flip.", link: "https://quantum-coin-flip-python.vercel.app", label: "Live demo" },
-  { name: "IEEE RAS Assistant", stack: "Node.js, Gemini API", what: "Retrieval-based Q&A assistant for the IEEE Robotics and Automation Society task at VIT Chennai.", link: "https://github.com/danieltheparasite/ieee-ras-assistant", label: "Code" },
-  { name: "EVIDARA website", stack: "HTML, CSS, JavaScript, WebGL", what: "Multi-page site for a clinical trials research organisation.", link: "https://evidara-smoky.vercel.app", label: "Live demo" },
-  { name: "Anonymous Chatrooms", stack: "JavaScript, PeerJS", what: "Browser-to-browser rooms for text and files, joined with a three-word code.", link: "https://github.com/danieltheparasite/protecting-private-daniel", label: "Code" },
-]
-
 export const SKILLS = [
   ["Languages", "Python, JavaScript, TypeScript, HTML5, CSS3"],
   ["Web", "React, Next.js, Vite, Tailwind CSS, Node.js, Vercel functions"],

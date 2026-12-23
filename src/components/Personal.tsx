@@ -85,7 +85,7 @@ export function Personal() {
           <h1 onClick={secret}>Daniel</h1>
           <Themes />
         </div>
-        <Hud label="Personal menu" title="Side B menu" hello="Off the record. Choose wisely." name="Daniel" role="Off the record" portrait="/portrait-personal.jpg" items={items} tabs={[{ label: "Stats", body: <CharacterSheet /> }]} />
+        <Hud label="Personal menu" title="Main menu" hello="Off the record. Choose wisely." name="Daniel" role="Off the record" portrait="/portrait-personal.jpg" items={items} tabs={[{ label: "Stats", body: <CharacterSheet /> }]} />
       </div>
 
       {open === "interests" && <Panel title="Interests" variant="personal" onClose={close}><Interests /></Panel>}

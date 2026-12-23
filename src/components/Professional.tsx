@@ -4,7 +4,7 @@ import { Hud, type Item } from "@/components/Hud"
 import { LeetCard, LeetMini } from "@/components/LeetCode"
 import { Panel, Socials, useCopy } from "@/components/ui"
 import { useLeetCodeStats } from "@/hooks/use-leetcode-stats"
-import { EDUCATION, EMAIL, LEETCODE_USER, PRO_SOCIALS, PROJECTS, RESUME, SKILLS } from "@/content"
+import { EDUCATION, EMAIL, LEETCODE_USER, PRO_SOCIALS, RESUME, SKILLS } from "@/content"
 
 const Skyline = React.lazy(() => import("@/components/Skyline"))
 
@@ -21,8 +21,8 @@ export function Professional() {
     { key: "c", label: "Copy Email", hint: state ? (state.ok ? "Copied!" : "Blocked") : "Proton", icon: "mail", about: "Copy my email address to your clipboard.", run: () => copy(EMAIL) },
     { key: "s", label: "Socials", hint: `${PRO_SOCIALS.length} links`, icon: "party", about: "Find me on LinkedIn, GitHub and more.", run: () => setOpen("socials") },
     { key: "e", label: "Education", hint: "and school", icon: "cap", about: "Where I have studied, school to VIT.", run: () => setOpen("education") },
-    { key: "p", label: "Projects", hint: "and skills", icon: "hammer", about: "Things I have built, and what with.", run: () => setOpen("projects") },
-    { key: "g", label: "Skyline", hint: "GitHub, live", icon: "towers", about: "My GitHub year, stacked into a city.", run: () => setOpen("github") },
+    { key: "p", label: "Projects", hint: "and skills", icon: "hammer", about: "What I build with. The builds are hidden.", run: () => setOpen("projects") },
+    { key: "g", label: "Contributions", hint: "GitHub, live", icon: "towers", about: "My GitHub contributions, updating live.", run: () => setOpen("github") },
     { key: "l", label: "LeetCode", hint: "Level up", icon: "star", about: "Problems solved. Level up.", run: () => setOpen("leetcode") },
   ]
 
@@ -31,10 +31,11 @@ export function Professional() {
       <div className="hud hud-pro">
         <div className="who" data-in>
           <h1>Daniel</h1>
+          <p className="status status-m">Open to internships and work</p>
           <Themes />
         </div>
 
-        <Hud label="Professional menu" title="Main menu" hello="Welcome. Pick something to begin." name="Daniel" role="CS, VIT Chennai, 2026–2030" portrait="/portrait-pro.jpg" items={items} footer={<LeetMini lc={lc} onOpen={() => setOpen("leetcode")} />} />
+        <Hud label="Professional menu" title="Main menu" hello="Welcome. Pick something to begin." name="Daniel" role="CS, VIT Chennai, 2026–2030" status="Open to internships and work" portrait="/portrait-pro.jpg" items={items} footer={<LeetMini lc={lc} onOpen={() => setOpen("leetcode")} />} />
         <p className="sr" role="status">{state ? (state.ok ? `Copied ${state.text}` : `Copy blocked. The address is ${state.text}`) : ""}</p>
         <div className="toast" data-show={Boolean(state)} aria-hidden="true">
           {state ? (state.ok ? `${state.text} copied to your clipboard` : `Copy blocked. Write to ${state.text}`) : ""}
@@ -60,26 +61,18 @@ export function Professional() {
         </Panel>
       )}
       {open === "projects" && (
-        <Panel title="Projects and skills" variant="pro" wide onClose={close}>
-          <ul className="projects">
-            {PROJECTS.map((p) => (
-              <li key={p.name}>
-                <h3><a href={p.link} target="_blank" rel="noreferrer">{p.name}</a></h3>
-                <p>{p.what}</p>
-                <small>{p.stack} · {p.label}</small>
-              </li>
-            ))}
-          </ul>
+        <Panel title="Projects and skills" variant="pro" onClose={close}>
           <dl className="skills">
             {SKILLS.map(([k, v]) => (
               <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
             ))}
           </dl>
+          <p className="hidden-note">My projects aren’t listed here. Explore the page to find the way in.</p>
         </Panel>
       )}
       {open === "github" && (
-        <Panel title="GitHub skyline" variant="pro" wide onClose={close}>
-          <React.Suspense fallback={<div className="empty">Loading the skyline…</div>}>
+        <Panel title="GitHub contributions" variant="pro" wide onClose={close}>
+          <React.Suspense fallback={<div className="empty">Loading contributions…</div>}>
             <Skyline />
           </React.Suspense>
         </Panel>
