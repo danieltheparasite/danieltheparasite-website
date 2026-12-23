@@ -23,7 +23,7 @@ const clean = (json: ApiResponse): ContributionDay[] => {
  */
 export function useGithubContributions(user: string, pollMs?: number) {
   const { data, ...rest } = useLiveData<ContributionDay[]>({
-    key: `dr-gh-${user}`,
+    key: `portfolio-gh-${user}`,
     pollMs,
     fetcher: async (signal, force) => {
       const bust = force ? `?t=${Date.now()}` : ""

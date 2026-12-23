@@ -1,0 +1,2 @@
+Heading Fraktur is a renamed subset of STIX Bold (bold Fraktur letters), used under the SIL Open Font License 1.1.
+https://openfontlicense.org

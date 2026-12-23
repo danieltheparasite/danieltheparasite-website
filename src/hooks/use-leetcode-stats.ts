@@ -2,6 +2,9 @@ import { getJson, useLiveData } from "@/hooks/use-live-data"
 
 export interface LeetCodeStats {
   total: number
+  easy?: number
+  medium?: number
+  hard?: number
   topics: { name: string; n: number }[]
 }
 
@@ -25,12 +28,12 @@ export const LEETCODE_SNAPSHOT: LeetCodeStats = {
  */
 export function useLeetCodeStats(user: string, pollMs?: number) {
   const { data, ...rest } = useLiveData<LeetCodeStats>({
-    key: `dr-lc-${user}`,
+    key: `portfolio-lc-${user}`,
     pollMs,
     fetcher: async (signal, force) => {
       const json = await getJson<Partial<LeetCodeStats>>(`/api/leetcode${force ? `?t=${Date.now()}` : ""}`, signal)
       if (!json.total || !Array.isArray(json.topics) || !json.topics.length) throw new Error("Incomplete LeetCode data")
-      return { total: Number(json.total), topics: json.topics.map((t) => ({ name: String(t.name), n: Number(t.n) })) }
+      return { total: Number(json.total), easy: json.easy, medium: json.medium, hard: json.hard, topics: json.topics.map((t) => ({ name: String(t.name), n: Number(t.n) })) }
     },
   })
   // `live` is true only when these numbers really came from LeetCode (fresh or saved from an earlier visit).

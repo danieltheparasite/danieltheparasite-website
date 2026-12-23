@@ -1,76 +1,37 @@
-# Daniel Robinson, personal site
+# Daniel Robinson, portfolio
 
-React + TypeScript + Tailwind CSS v4 + Vite, laid out the shadcn way (`@/` alias, `src/components/ui`, `src/lib/utils.ts`, `components.json`).
+Two rooms: Professional life and Personal life. React 19, TypeScript, Vite, Tailwind 4 (used by the GitHub skyline), GSAP.
 
 ## Run it
+    npm install
+    npm run dev       # http://localhost:5173  (GitHub and LeetCode numbers work here too)
+    npm run build
 
-```bash
-npm install
-npm run dev        # http://localhost:5173
-npm run build      # outputs to dist/
-npm run preview    # serve the production build locally
-```
+## Put it online (free)
+Push this folder to a GitHub repo, then import it on vercel.com. No settings to change.
+The two files in `api/` fetch your live GitHub and LeetCode numbers.
 
-Needs Node 18+. Deploy to Vercel (import the repo, nothing else to configure) to get the live GitHub and LeetCode numbers. A static host also works, but LeetCode will stay on its saved count (see below).
+## Edit your details
+Almost everything (links, emails, education, projects, activities, interests) is in `src/content.ts`.
+Résumé: replace `public/Daniel_Robinson_Resume.pdf`, keep the name.
 
-## The central theme: moods
+## Where things are
+| What | File |
+|---|---|
+| Room videos and hidden links | `src/components/Room.tsx`, `public/video/` |
+| Professional menu and panels | `src/components/Professional.tsx` |
+| Birthday flip clock (date is in `src/content.ts`) | `src/components/WarClock.tsx` |
+| Hidden drawings (click Daniel in either room) | `src/components/FaceEggs.tsx` |
+| Personal menu and panels | `src/components/Personal.tsx` |
+| Game menu (right side) | `src/components/Hud.tsx`, styles under "game HUD" in `src/index.css` |
+| Pixel menu icons | `src/components/PixelIcon.tsx` |
+| Menu sounds | `src/sound.ts` |
+| Heading font only (bold Fraktur, from STIX, open licence) | `src/fonts/` |
+| LeetCode counter | `src/components/Bomb.tsx` |
+| The crack | `src/components/Rift.tsx` |
+| Colours and layout | `src/index.css` |
 
-Five of your drawn expressions each own a colour (`src/lib/moods.ts`): Wrath (ember red), Grief (blue), Blush (rose), Crown (gold), Ash (bone).
-
-- The active mood sets one CSS variable, `--accent`. The page tint, buttons, rules, hatch fills, embers and the GitHub skyline palette all derive from it.
-- In **Auto**, the mood changes as each section crosses the middle of the screen (set with `<Section mood="...">`).
-- Tapping a face in the dock locks a mood and remembers it for next visit. Tap it again, or press Auto, to release it.
-- To add a mood, add an entry to `MOODS` and a face in `public/faces/`.
-
-## Live GitHub and LeetCode numbers
-
-Both update themselves every time someone opens the site. Two small functions in `api/` do the fetching on the server, so the browser never runs into CORS:
-
-| File | What it returns | Used by |
-| --- | --- | --- |
-| `api/github.ts` | your contribution calendar, read from github.com (no token) | `hooks/use-github-contributions.ts` → `activity.tsx` |
-| `api/leetcode.ts` | problems solved + top 6 topics, from LeetCode's GraphQL | `hooks/use-leetcode-stats.ts` → `solving.tsx` |
-
-How it behaves:
-
-- Shows the last saved copy instantly, then fetches fresh numbers.
-- Re-fetches when you return to the tab and every 5 minutes while the page is open. Each section has a "Refresh now" button.
-- Answers are cached on the CDN for 5 minutes, so a visit never hammers GitHub or LeetCode.
-- If a fetch fails, the last good numbers stay on screen. For GitHub there is also a public-mirror fallback; for LeetCode the final fallback is the résumé snapshot in `use-leetcode-stats.ts`.
-
-**Hosting:** the `api/` folder runs as-is on Vercel, no config. `npm run dev` serves the same files locally. On a host without functions (GitHub Pages, plain static hosting) GitHub still updates through the mirror, but LeetCode stays on the snapshot. LeetCode blocks direct calls from other websites, so it needs the function.
-
-**Changing the accounts:** edit `USER` in `activity.tsx` and `solving.tsx`, and set `GITHUB_USER` / `LEETCODE_USER` in the Vercel project's environment variables (or edit the defaults at the top of the two `api/` files).
-
-## Where things live
-
-| What | Where |
-| --- | --- |
-| Tilted grid hero (your component) | `src/components/ui/tilted-grid-hero.tsx`, used in `hero.tsx` |
-| Contribution skyline (your component) | `src/components/ui/contribution-skyline.tsx`, used in `activity.tsx` |
-| Your 20 drawings (420×560 webp) | `public/faces/` |
-| Hackathon certificate | `public/certificate.webp` |
-| Showcase link, links, copy | `rift.tsx`, `contact.tsx`, `about.tsx`, `moments.tsx`, `solving.tsx` |
-| Embers and cursor glow | `src/components/atmosphere.tsx` |
-| Global tokens, fonts, keyframes | `src/index.css` |
-
-## Notes
-
-- Motion respects `prefers-reduced-motion`: embers, entrances and the rift's scrolling code stop, and the hero row freezes as a still.
-- `LEETCODE_SNAPSHOT` in `src/hooks/use-leetcode-stats.ts` (résumé, October 2026) is only what shows if LeetCode can't be reached.
-- Your phone number and email from the Carrd page are deliberately not on the site. Add a mailto link to the list in `contact.tsx` if you want one.
-- Fonts (UnifrakturCook, IM Fell English, Hanken Grotesk) are installed from npm via Fontsource, so there are no external font requests.
-
-## Things you'll want to edit
-
-| What | Where |
-| --- | --- |
-| Tech stack and the "How I work" panel | `src/components/stack.tsx` |
-| Schools and dates | `src/components/education.tsx` |
-| Piano, editorial team, web-design earnings | `src/components/beyond.tsx` |
-| Email address (click to copy) and the résumé button | `src/components/contact.tsx` |
-| Résumé file served by the download buttons | `public/Daniel_Robinson_Resume.pdf` (replace it, keep the name) |
-| "Open to internships and projects" tag and its panel | `src/components/open-to.tsx` |
-| Process steps | `src/components/process.tsx` |
-| Questions and answers | `src/components/questions.tsx` |
-| Character-sheet rows (Good at, Draws, Open to…) | `FACTS` in `src/components/about.tsx` |
+## About the videos
+Your 1920×1080 clips had side bars, so they were cropped to the 1440×1080 picture. The burned-in REC mark
+and corner brackets were removed and redrawn by the site (REC now pauses and plays). Each clip plays forwards
+then backwards, so the loop has no jump. Sound was removed. `*-m.mp4` is a small version for slow connections.
