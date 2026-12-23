@@ -21,17 +21,20 @@ Résumé: replace `public/Daniel_Robinson_Resume.pdf`, keep the name.
 | Room videos and hidden links | `src/components/Room.tsx`, `public/video/` |
 | Professional menu and panels | `src/components/Professional.tsx` |
 | Birthday flip clock (date is in `src/content.ts`) | `src/components/WarClock.tsx` |
-| Hidden drawings (click Daniel in either room) | `src/components/FaceEggs.tsx` |
+| Hidden drawings (click the character in the personal room) | `src/components/FaceEggs.tsx` |
 | Personal menu and panels | `src/components/Personal.tsx` |
 | Game menu (right side) | `src/components/Hud.tsx`, styles under "game HUD" in `src/index.css` |
 | Pixel menu icons | `src/components/PixelIcon.tsx` |
 | Menu sounds | `src/sound.ts` |
 | Heading font only (bold Fraktur, from STIX, open licence) | `src/fonts/` |
-| LeetCode counter | `src/components/Bomb.tsx` |
+| LeetCode character sheet | `src/components/LeetCode.tsx` |
+| Theme stones | `src/components/Themes.tsx` |
+| Surveillance mode (REC button) | `src/components/Surveillance.tsx` |
+| Secrets: real-time sign, 4 taps on the name, 5 taps on the countdown | `RealTime.tsx`, `src/use-taps.ts` |
 | The crack | `src/components/Rift.tsx` |
 | Colours and layout | `src/index.css` |
 
 ## About the videos
 Your 1920×1080 clips had side bars, so they were cropped to the 1440×1080 picture. The burned-in REC mark
-and corner brackets were removed and redrawn by the site (REC now pauses and plays). Each clip plays forwards
-then backwards, so the loop has no jump. Sound was removed. `*-m.mp4` is a small version for slow connections.
+and corner brackets were removed and redrawn by the site (REC now turns on surveillance mode, which has the pause button). Each clip plays forwards
+then backwards, so the loop has no jump. The wall posters were repainted and the laptop logos removed. Sound was removed. `*-m.mp4` is a small version for slow connections.

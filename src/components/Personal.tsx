@@ -1,10 +1,11 @@
 import * as React from "react"
+import { Themes } from "@/components/Themes"
 import { PixelIcon, type PixelName } from "@/components/PixelIcon"
 import { Hud, type Item } from "@/components/Hud"
 import { Panel, Socials } from "@/components/ui"
 import { Piano } from "@/components/Piano"
-import { blip } from "@/sound"
-import { EXTRACURRICULARS, PERSONAL_SOCIALS, CHARACTER, READING, TRACKER } from "@/content"
+import { useTaps } from "@/use-taps"
+import { EXTRACURRICULARS, PERSONAL_SOCIALS, CHARACTER, READING, TRACKER, VAULT } from "@/content"
 
 type Open = "interests" | "extra" | "tracker" | "socials" | null
 
@@ -13,13 +14,6 @@ const ENTRIES: { id: Exclude<Open, null>; key: string; label: string; hint: stri
   { id: "tracker", key: "r", label: "Reading Log", hint: "Don't judge", icon: "skull", about: "My reading list. You were warned." },
   { id: "extra", key: "x", label: "Side Quests", hint: "Extracurriculars", icon: "star", about: "Clubs, hackathons, CTFs and a piano you can play." },
   { id: "socials", key: "s", label: "Socials", hint: "6 links", icon: "party", about: "Chess, Spotify, Discord and the rest." },
-]
-
-const BAG: { name: string; icon: PixelName; open: Exclude<Open, null> }[] = [
-  { name: "Manhwa", icon: "book", open: "interests" },
-  { name: "Piano", icon: "note", open: "extra" },
-  { name: "Chess", icon: "pawn", open: "socials" },
-  { name: "Certificate", icon: "star", open: "extra" },
 ]
 
 function Interests() {
@@ -33,36 +27,47 @@ function Interests() {
   )
 }
 
+/* Six ratings drawn as a hexagon, the way games show a build. */
 function CharacterSheet() {
+  const at = (i: number, r: number) => {
+    const a = (Math.PI / 3) * i - Math.PI / 2
+    return [160 + Math.cos(a) * r, 105 + Math.sin(a) * r] as const
+  }
+  const ring = (r: number) => CHARACTER.stats.map((_, i) => at(i, r).join(",")).join(" ")
+  const R = 76
   return (
     <div className="sheet">
       <p className="sheet-class">
         <small>Class</small>
         {CHARACTER.className}
       </p>
-      <ul>
-        {CHARACTER.stats.map(([name, n]) => (
-          <li key={name}>
-            <span>{name}</span>
-            <span className="seg" aria-hidden="true">
-              {Array.from({ length: 10 }, (_, i) => (
-                <i key={i} data-on={i < n} />
-              ))}
-            </span>
-            <b aria-label={`${n} out of 10`}>{n}</b>
-          </li>
+      <svg className="radar" viewBox="0 0 320 210" role="img" aria-label={CHARACTER.stats.map(([n, v]) => `${n} ${v} out of 10`).join(", ")}>
+        {[0.25, 0.5, 0.75, 1].map((k) => (
+          <polygon key={k} className="web" points={ring(R * k)} />
         ))}
-      </ul>
-      <dl>
-        <div>
-          <dt>Special move</dt>
-          <dd>{CHARACTER.special}</dd>
-        </div>
-        <div data-weak>
-          <dt>Weakness</dt>
-          <dd>{CHARACTER.weakness}</dd>
-        </div>
-      </dl>
+        {CHARACTER.stats.map(([name], i) => (
+          <line key={name} className="web" x1={160} y1={105} x2={at(i, R)[0]} y2={at(i, R)[1]} />
+        ))}
+        <polygon className="shape" points={CHARACTER.stats.map(([, v], i) => at(i, (R * v) / 10).join(",")).join(" ")} />
+        {CHARACTER.stats.map(([name, v], i) => {
+          const [x, y] = at(i, R + 17)
+          return (
+            <text key={name} x={x} y={y + 5} textAnchor={Math.abs(x - 160) < 2 ? "middle" : x > 160 ? "start" : "end"}>
+              {name} <tspan>{v}</tspan>
+            </text>
+          )
+        })}
+      </svg>
+      <div className="moves">
+        <p>
+          <small>Special move</small>
+          {CHARACTER.special}
+        </p>
+        <p data-weak>
+          <small>Weakness</small>
+          {CHARACTER.weakness}
+        </p>
+      </div>
     </div>
   )
 }
@@ -70,29 +75,17 @@ function CharacterSheet() {
 export function Personal() {
   const [open, setOpen] = React.useState<Open>(null)
   const close = () => setOpen(null)
+  // Easter egg: four quick taps on the name.
+  const secret = useTaps(4, () => window.open(VAULT, "_blank", "noopener,noreferrer"))
   const items: Item[] = ENTRIES.map((e) => ({ ...e, run: () => setOpen(e.id) }))
-  const bag = (
-    <>
-      <h3>Inventory</h3>
-      <ul className="slots">
-        {BAG.map((b) => (
-          <li key={b.name}>
-            <button type="button" onClick={() => { blip("select"); setOpen(b.open) }}>
-              <PixelIcon name={b.icon} size={30} />
-              <span>{b.name}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
-    </>
-  )
   return (
     <>
       <div className="hud hud-personal">
         <div className="who" data-in>
-          <h1>Daniel</h1>
+          <h1 onClick={secret}>Daniel</h1>
+          <Themes />
         </div>
-        <Hud label="Personal menu" title="Side B menu" hello="Off the record. Choose wisely." name="Daniel" role="Off the record" portrait="/portrait-personal.jpg" items={items} tabs={[{ label: "Stats", body: <CharacterSheet /> }, { label: "Bag", body: bag }]} />
+        <Hud label="Personal menu" title="Side B menu" hello="Off the record. Choose wisely." name="Daniel" role="Off the record" portrait="/portrait-personal.jpg" items={items} tabs={[{ label: "Stats", body: <CharacterSheet /> }]} />
       </div>
 
       {open === "interests" && <Panel title="Interests" variant="personal" onClose={close}><Interests /></Panel>}

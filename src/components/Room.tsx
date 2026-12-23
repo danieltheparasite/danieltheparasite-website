@@ -1,6 +1,7 @@
 import * as React from "react"
 import { OLD_SITES } from "@/content"
 import { FaceEggs } from "@/components/FaceEggs"
+import { Surveillance } from "@/components/Surveillance"
 import { RealTime } from "@/components/RealTime"
 
 export type Mode = "pro" | "personal"
@@ -38,7 +39,7 @@ const light = () => {
   return Boolean(c?.saveData || /2g|3g/.test(c?.effectiveType ?? ""))
 }
 
-export function Room({ mode, playing, warm }: { mode: Mode; playing: boolean; warm: boolean }) {
+export function Room({ mode, playing, warm, watching }: { mode: Mode; playing: boolean; warm: boolean; watching: boolean }) {
   const { w, h } = useViewport()
   const tall = w / h < 1
   const refs = { pro: React.useRef<HTMLVideoElement>(null), personal: React.useRef<HTMLVideoElement>(null) }
@@ -100,8 +101,11 @@ export function Room({ mode, playing, warm }: { mode: Mode; playing: boolean; wa
             </div>
           )
         })}
+        <div className="room-tint" />
         <div className="room-shade" />
       </div>
+      {/* On upright screens the professional footage is nudged up (see index.css). */}
+      {watching && <Surveillance mode={mode} spot={(r) => { const p = spot(r); return tall && mode === "pro" ? { ...p, top: p.top - h * 0.14 } : p }} />}
       {mode === "personal" && (
         <>
           {/* Quiet doors to my older sites. No tooltip on purpose. */}

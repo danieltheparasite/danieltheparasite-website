@@ -32,7 +32,7 @@ function Flap({ d }: { d: string }) {
 }
 
 /** Pacific Rim style doomsday clock. */
-export function WarClock() {
+export function WarClock({ onTap }: { onTap?: () => void }) {
   const [now, set] = React.useState(Date.now)
   React.useEffect(() => {
     const id = window.setInterval(() => set(Date.now()), 1000)
@@ -48,7 +48,7 @@ export function WarClock() {
   ]
   const title = ms === 0 ? "Happy birthday, Daniel" : ms === null ? "Birthday not set" : "Until my next birthday"
   return (
-    <div className="warclock" role="timer" aria-label={ms === null || ms === 0 ? title : `${parts[0][1]} days ${parts[1][1]} hours until my next birthday`}>
+    <div className="warclock" onClick={onTap} role="timer" aria-label={ms === null || ms === 0 ? title : `${parts[0][1]} days ${parts[1][1]} hours until my next birthday`}>
       <p aria-hidden="true">{title}</p>
       <div aria-hidden="true">
         {parts.map(([unit, v, width]) => (

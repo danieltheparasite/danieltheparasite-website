@@ -146,7 +146,7 @@ export function LeetCard({ lc }: { lc: LC }) {
             {topics.map((t) => (
               <li key={t.name}>
                 <span>{t.name}</span>
-                <Bar on={Math.max(1, Math.round((t.n / top) * 16))} of={16} tone="#e4485a" />
+                <Bar on={Math.max(1, Math.round((t.n / top) * 16))} of={16} tone="var(--bright)" />
                 <b>{t.n}</b>
               </li>
             ))}

@@ -1,4 +1,5 @@
 import * as React from "react"
+import { Themes } from "@/components/Themes"
 import { Hud, type Item } from "@/components/Hud"
 import { LeetCard, LeetMini } from "@/components/LeetCode"
 import { Panel, Socials, useCopy } from "@/components/ui"
@@ -30,6 +31,7 @@ export function Professional() {
       <div className="hud hud-pro">
         <div className="who" data-in>
           <h1>Daniel</h1>
+          <Themes />
         </div>
 
         <Hud label="Professional menu" title="Main menu" hello="Welcome. Pick something to begin." name="Daniel" role="CS, VIT Chennai, 2026–2030" portrait="/portrait-pro.jpg" items={items} footer={<LeetMini lc={lc} onOpen={() => setOpen("leetcode")} />} />

@@ -81,11 +81,14 @@ export const READING = "Manhwa, manga, manhua and webnovels. Mostly “one more 
 
 /* The character sheet on the personal side. Ratings are out of 10. */
 export const CHARACTER = {
-  className: "Night Coder",
+  className: "God Of Larp",
   stats: [["Reading", 10], ["Music", 8], ["Art", 8], ["Code", 8], ["Chess", 6], ["Stamina", 6]] as const,
   special: "One more chapter",
   weakness: "Cliffhangers",
 }
+
+/* Hidden behind four taps on the name in the personal room. */
+export const VAULT = "https://drive.google.com/drive/folders/1efubk8aRGW7SvtKEa7rCLJwG7sFZlOwh"
 
 export const FACES = [
   "normal", "wrath", "smile", "huge-cry", "excited", "bw", "blush", "sigma", "confused", "heart",
