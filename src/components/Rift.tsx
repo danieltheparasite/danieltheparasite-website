@@ -205,17 +205,6 @@ export function Rift() {
           ctx.fillText(s.t, s.x, s.y)
         }
       }
-      // Whole lines that have escaped and settled outside.
-      const leak = smooth(0.55, 1, p)
-      if (leak > 0) {
-        ctx.font = '12px "IBM Plex Mono", monospace'
-        const spots = [[0.06, 1.9], [0.7, 2.15], [0.3, 2.45], [0.78, -1.75]]
-        spots.forEach(([u, v], n) => {
-          const text = CODE[(n * 5 + 3) % CODE.length]
-          ctx.fillStyle = `rgba(${G},${0.45 * leak})`
-          ctx.fillText(text.slice(0, Math.ceil(text.length * leak)), u * W, cy + v * gap)
-        })
-      }
     }
 
     const tick = (now: number) => {
