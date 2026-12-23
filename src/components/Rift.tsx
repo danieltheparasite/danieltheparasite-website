@@ -3,6 +3,7 @@ import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { SHOWCASE } from "@/content"
 import { still } from "@/components/ui"
+import { audioReady, onAudio, riftHush, riftSound, soundOn } from "@/sound"
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -63,12 +64,17 @@ export function Rift() {
   const canvas = React.useRef<HTMLCanvasElement>(null)
   const link = React.useRef<HTMLAnchorElement>(null)
   const words = React.useRef<HTMLHeadingElement>(null)
+  const [hear, setHear] = React.useState(audioReady)
+  React.useEffect(() => onAudio(() => setHear(true)), [])
 
   React.useEffect(() => {
     const cv = canvas.current!
     const ctx = cv.getContext("2d")!
     const reduced = still()
     let W = 0, H = 0, p = 0, raf = 0, last = 0, phase = 0, spawn = 0
+    // Code is drawn on its own layer, then shrunk and re-enlarged to make a cheap glow.
+    const code = document.createElement("canvas"), bloom = document.createElement("canvas")
+    const cx = code.getContext("2d")!, bx = bloom.getContext("2d")!
     const scraps: { x: number; y: number; vx: number; vy: number; g: number; age: number; life: number; t: string }[] = []
 
     const draw = (dt: number) => {
@@ -77,11 +83,15 @@ export function Rift() {
         scraps.length = 0
         return
       }
-      const grow = smooth(0.02, 0.8, p)
+      const grow = smooth(0.02, 0.65, p)
       const span = W * (0.1 + 1.0 * smooth(0.02, 0.65, p))
       const left = W / 2 - span / 2
-      const gap = Math.min(H * 0.22, 200) * (0.05 + 0.95 * Math.pow(grow, 1.5))
-      const cy = H * 0.58
+      const gap = Math.min(H * 0.27, 270) * (0.14 + 0.86 * Math.pow(grow, 1.15))
+      const cy = H * 0.62
+      const pulse = reduced ? 1 : 0.85 + 0.15 * Math.sin(phase * 3)
+      // Dim the room so the tear stands out.
+      ctx.fillStyle = `rgba(0,0,0,${0.55 * grow})`
+      ctx.fillRect(0, 0, W, H)
       const top: Pt[] = [], bot: Pt[] = []
       for (let i = 0; i <= N; i++) {
         const u = i / N
@@ -95,7 +105,7 @@ export function Rift() {
       hole.closePath()
 
       // Burgundy layer of torn "surface", peeled back around the hole.
-      const flap = 6 + 22 * grow
+      const flap = 10 + 34 * grow
       const under = trace([
         ...top.map(([x, y], i): Pt => [x, y - flap * Math.max(0, 0.6 + BOT[(i * 3) % N] * 2) * Math.sin((Math.PI * i) / N)]),
         ...bot.map(([x, y], i): Pt => [x, y + flap * Math.max(0, 0.6 + TOP[(i * 5) % N] * 2) * Math.sin((Math.PI * i) / N)]).reverse(),
@@ -104,11 +114,11 @@ export function Rift() {
       ctx.save()
       ctx.shadowColor = "rgba(0,0,0,.8)"
       ctx.shadowBlur = 28
-      ctx.fillStyle = "#3a0d17"
+      ctx.fillStyle = "#5a1022"
       ctx.fill(under)
       ctx.restore()
-      ctx.strokeStyle = "rgba(158,27,44,.75)"
-      ctx.lineWidth = 1.2
+      ctx.strokeStyle = "rgba(230,50,75,.95)"
+      ctx.lineWidth = 2
       ctx.stroke(under)
 
       // The dark underneath, with code running in it.
@@ -117,11 +127,12 @@ export function Rift() {
       ctx.fillStyle = "#010604"
       ctx.fillRect(0, 0, W, H)
       const glow = ctx.createRadialGradient(W / 2, cy, 0, W / 2, cy, W * 0.55)
-      glow.addColorStop(0, `rgba(${G},${0.2 * grow})`)
+      glow.addColorStop(0, `rgba(${G},${0.42 * grow * pulse})`)
       glow.addColorStop(1, `rgba(${G},0)`)
       ctx.fillStyle = glow
       ctx.fillRect(0, 0, W, H)
-      ctx.font = '12px "IBM Plex Mono", monospace'
+      cx.clearRect(0, 0, W, H)
+      cx.font = '500 13px "IBM Plex Mono", monospace'
       const colW = W < 600 ? 190 : 250
       for (let c = 0; c * colW < W + colW; c++) {
         const speed = (12 + ((c * 37) % 23)) * (c % 2 ? -1 : 1)
@@ -130,46 +141,43 @@ export function Rift() {
           const y = k * 18 + off
           if (y < cy - gap * 2 || y > cy + gap * 2) continue
           const h = Math.abs(Math.sin(k * 12.9898 + c * 78.233) * 43758.5453) % 1
-          ctx.fillStyle = `rgba(${G},${0.12 + 0.62 * h})`
-          ctx.fillText(CODE[(((k + c * 7) % CODE.length) + CODE.length) % CODE.length], c * colW + 10, y)
+          cx.fillStyle = h > 0.82 ? "#c4ffe0" : `rgba(${G},${0.45 + 0.55 * h})`
+          cx.fillText(CODE[(((k + c * 7) % CODE.length) + CODE.length) % CODE.length], c * colW + 10, y)
         }
       }
+      bx.clearRect(0, 0, bloom.width, bloom.height)
+      bx.drawImage(code, 0, 0, bloom.width, bloom.height)
+      ctx.globalCompositeOperation = "lighter"
+      ctx.globalAlpha = pulse
+      ctx.imageSmoothingQuality = "high"
+      ctx.drawImage(bloom, 0, 0, W, H)
+      ctx.globalCompositeOperation = "source-over"
+      ctx.globalAlpha = 1
+      ctx.drawImage(code, 0, 0, W, H)
       // Two inner lips give it depth.
-      ctx.fillStyle = "rgba(0,0,0,.55)"
+      ctx.fillStyle = "rgba(0,0,0,.3)"
       for (const [edge, dir] of [[top, 1], [bot, -1]] as const) {
-        const lip = trace([...edge, ...edge.map(([x, y], i): Pt => [x, y + dir * gap * Math.max(0.05, 0.3 + (dir > 0 ? BOT : TOP)[i] * 0.8)]).reverse()])
+        const lip = trace([...edge, ...edge.map(([x, y], i): Pt => [x, y + dir * gap * Math.max(0.05, 0.18 + (dir > 0 ? BOT : TOP)[i] * 0.8)]).reverse()])
         ctx.fill(lip)
       }
-      ctx.lineWidth = 18
+      ctx.lineWidth = 12
       ctx.strokeStyle = "rgba(1,6,4,.75)"
       ctx.stroke(hole)
       ctx.restore()
 
-      // Restrained emerald rim.
+      // Glowing emerald rim: a wide halo under a bright edge.
       ctx.save()
-      ctx.shadowColor = `rgba(${G},.8)`
-      ctx.shadowBlur = 14 + 10 * grow
-      ctx.strokeStyle = `rgba(${G},${0.55 + 0.35 * grow})`
-      ctx.lineWidth = 1.3
+      ctx.shadowColor = `rgb(${G})`
+      ctx.shadowBlur = (22 + 26 * grow) * pulse
+      ctx.strokeStyle = `rgba(${G},.9)`
+      ctx.lineWidth = 3.5
+      ctx.stroke(hole)
+      ctx.stroke(hole)
+      ctx.shadowBlur = 0
+      ctx.strokeStyle = "#d8ffec"
+      ctx.lineWidth = 1.2
       ctx.stroke(hole)
       ctx.restore()
-
-      // Hairline fissures branching off the edges.
-      const reach = smooth(0.3, 0.9, p)
-      ctx.strokeStyle = `rgba(${G},${0.45 * reach})`
-      ctx.lineWidth = 0.8
-      ;[[0.18, -1], [0.34, 1], [0.52, -1], [0.68, 1], [0.83, -1]].forEach(([u, d], n) => {
-        const i = Math.round(u * N)
-        let [x, y] = d < 0 ? top[i] : bot[i]
-        ctx.beginPath()
-        ctx.moveTo(x, y)
-        for (let s = 1; s <= 6; s++) {
-          x += (TOP[(n * 17 + s * 9) % N] * 90 + (n % 2 ? 7 : -7)) * reach
-          y += d * (9 + Math.abs(BOT[(n * 23 + s * 11) % N]) * 40) * reach
-          ctx.lineTo(x, y)
-        }
-        ctx.stroke()
-      })
 
       // Code spilling out into the room, falling from the lower lip.
       if (!reduced && dt > 0 && p > 0.18) {
@@ -215,6 +223,7 @@ export function Rift() {
       last = now
       phase += dt
       draw(dt)
+      riftSound(p)
       raf = p >= 0.02 && !document.hidden ? requestAnimationFrame(tick) : 0
     }
     const kick = () => {
@@ -229,14 +238,21 @@ export function Rift() {
       link.current!.dataset.open = String(p > 0.35)
       words.current!.style.opacity = String(smooth(0.3, 0.7, p))
       kick()
-      if (p < 0.02) draw(0)
+      if (p < 0.02) {
+        draw(0)
+        riftHush()
+      }
     }
+    const visible = () => (document.hidden ? riftHush() : kick())
     const resize = () => {
       W = document.documentElement.clientWidth
       H = window.innerHeight
       const dpr = Math.min(2, window.devicePixelRatio || 1)
-      cv.width = W * dpr
-      cv.height = H * dpr
+      cv.width = code.width = W * dpr
+      cv.height = code.height = H * dpr
+      cx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      bloom.width = Math.ceil(W / 3)
+      bloom.height = Math.ceil(H / 3)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       draw(0)
     }
@@ -249,12 +265,13 @@ export function Rift() {
       onRefresh: (self) => apply(self.progress),
     })
     window.addEventListener("resize", resize)
-    document.addEventListener("visibilitychange", kick)
+    document.addEventListener("visibilitychange", visible)
     return () => {
       st.kill()
       cancelAnimationFrame(raf)
       window.removeEventListener("resize", resize)
-      document.removeEventListener("visibilitychange", kick)
+      document.removeEventListener("visibilitychange", visible)
+      riftHush()
     }
   }, [])
 
@@ -265,6 +282,7 @@ export function Rift() {
         <h2 ref={words}>
           Something is leaking through. <span>Explore to find out.</span>
         </h2>
+        {!hear && soundOn() && <p className="hear">Click anywhere to hear it</p>}
         <a
           ref={link}
           href={SHOWCASE}

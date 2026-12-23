@@ -4,42 +4,66 @@ import { Hud, type Item } from "@/components/Hud"
 import { Panel, Socials } from "@/components/ui"
 import { Piano } from "@/components/Piano"
 import { blip } from "@/sound"
-import { EXTRACURRICULARS, PERSONAL_SOCIALS, SHELVES, TRACKER } from "@/content"
+import { EXTRACURRICULARS, PERSONAL_SOCIALS, CHARACTER, READING, TRACKER } from "@/content"
 
 type Open = "interests" | "extra" | "tracker" | "socials" | null
 
 const ENTRIES: { id: Exclude<Open, null>; key: string; label: string; hint: string; icon: PixelName; about: string }[] = [
   { id: "interests", key: "i", label: "Interests", hint: "Comics, music", icon: "book", about: "What I read and what I listen to." },
   { id: "tracker", key: "r", label: "Reading Log", hint: "Don't judge", icon: "skull", about: "My reading list. You were warned." },
-  { id: "extra", key: "x", label: "Side Quests", hint: "Extracurriculars", icon: "star", about: "Clubs, hackathons, CTFs and piano." },
+  { id: "extra", key: "x", label: "Side Quests", hint: "Extracurriculars", icon: "star", about: "Clubs, hackathons, CTFs and a piano you can play." },
   { id: "socials", key: "s", label: "Socials", hint: "6 links", icon: "party", about: "Chess, Spotify, Discord and the rest." },
 ]
 
 const BAG: { name: string; icon: PixelName; open: Exclude<Open, null> }[] = [
   { name: "Manhwa", icon: "book", open: "interests" },
-  { name: "Piano", icon: "note", open: "interests" },
+  { name: "Piano", icon: "note", open: "extra" },
   { name: "Chess", icon: "pawn", open: "socials" },
   { name: "Certificate", icon: "star", open: "extra" },
 ]
 
 function Interests() {
-  const [on, setOn] = React.useState(0)
-  const s = SHELVES[on]
   return (
     <>
-      <div className="shelf" role="tablist" aria-label="What I read">
-        {SHELVES.map((b, i) => (
-          <button key={b.id} type="button" role="tab" aria-selected={i === on} onClick={() => setOn(i)} style={{ background: b.colour, height: `${[12.5, 11.2, 11.9, 13.2][i]}rem` }}>
-            <span aria-hidden="true">{b.native}</span>
-            <b>{b.title}</b>
-          </button>
-        ))}
-      </div>
-      <p className="shelf-text" role="tabpanel">{s.text}</p>
+      <h3>Reading</h3>
+      <p>{READING}</p>
       <h3>Music</h3>
-      <p>I listen to a lot of it, and I played piano up to Trinity College London Grade 5. Go on, try a key.</p>
-      <Piano />
+      <p>I listen to a lot of it.</p>
     </>
+  )
+}
+
+function CharacterSheet() {
+  return (
+    <div className="sheet">
+      <p className="sheet-class">
+        <small>Class</small>
+        {CHARACTER.className}
+      </p>
+      <ul>
+        {CHARACTER.stats.map(([name, n]) => (
+          <li key={name}>
+            <span>{name}</span>
+            <span className="seg" aria-hidden="true">
+              {Array.from({ length: 10 }, (_, i) => (
+                <i key={i} data-on={i < n} />
+              ))}
+            </span>
+            <b aria-label={`${n} out of 10`}>{n}</b>
+          </li>
+        ))}
+      </ul>
+      <dl>
+        <div>
+          <dt>Special move</dt>
+          <dd>{CHARACTER.special}</dd>
+        </div>
+        <div data-weak>
+          <dt>Weakness</dt>
+          <dd>{CHARACTER.weakness}</dd>
+        </div>
+      </dl>
+    </div>
   )
 }
 
@@ -68,7 +92,7 @@ export function Personal() {
         <div className="who" data-in>
           <h1>Daniel</h1>
         </div>
-        <Hud label="Personal menu" title="Side B menu" hello="Off the record. Choose wisely." name="Daniel" role="Off the record" portrait="/portrait-personal.jpg" items={items} tab={{ label: "Bag", body: bag }} />
+        <Hud label="Personal menu" title="Side B menu" hello="Off the record. Choose wisely." name="Daniel" role="Off the record" portrait="/portrait-personal.jpg" items={items} tabs={[{ label: "Stats", body: <CharacterSheet /> }, { label: "Bag", body: bag }]} />
       </div>
 
       {open === "interests" && <Panel title="Interests" variant="personal" onClose={close}><Interests /></Panel>}
@@ -82,6 +106,7 @@ export function Personal() {
                   <h3>{x.title}</h3>
                   <small>{x.when}</small>
                   <p>{x.what}</p>
+                  {x.title === "Piano" && <Piano />}
                 </li>
               ))}
             </ul>

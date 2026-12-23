@@ -1,7 +1,6 @@
 import * as React from "react"
-import { PixelIcon } from "@/components/PixelIcon"
 import { Hud, type Item } from "@/components/Hud"
-import { BombFull, BombMini } from "@/components/Bomb"
+import { LeetCard, LeetMini } from "@/components/LeetCode"
 import { Panel, Socials, useCopy } from "@/components/ui"
 import { useLeetCodeStats } from "@/hooks/use-leetcode-stats"
 import { EDUCATION, EMAIL, LEETCODE_USER, PRO_SOCIALS, PROJECTS, RESUME, SKILLS } from "@/content"
@@ -23,35 +22,17 @@ export function Professional() {
     { key: "e", label: "Education", hint: "and school", icon: "cap", about: "Where I have studied, school to VIT.", run: () => setOpen("education") },
     { key: "p", label: "Projects", hint: "and skills", icon: "hammer", about: "Things I have built, and what with.", run: () => setOpen("projects") },
     { key: "g", label: "Skyline", hint: "GitHub, live", icon: "towers", about: "My GitHub year, stacked into a city.", run: () => setOpen("github") },
-    { key: "l", label: "LeetCode", hint: "Live counter", icon: "bomb", about: "Problems solved. It ticks.", run: () => setOpen("leetcode") },
+    { key: "l", label: "LeetCode", hint: "Level up", icon: "star", about: "Problems solved. Level up.", run: () => setOpen("leetcode") },
   ]
-
-  const top = Math.max(1, ...lc.stats.topics.map((t) => t.n))
-  const skills = (
-    <>
-      <h3><PixelIcon name="star" size={14} /> LeetCode skill points</h3>
-      <ul className="meters">
-        {lc.stats.topics.map((t) => (
-          <li key={t.name}>
-            <span>{t.name}</span>
-            <b>{t.n}</b>
-            <i aria-hidden="true"><i style={{ width: `${(t.n / top) * 100}%` }} /></i>
-          </li>
-        ))}
-      </ul>
-      <p>{lc.live ? "Problems solved per topic, from LeetCode." : "Problems per topic, résumé figures, Oct 2026."}</p>
-    </>
-  )
 
   return (
     <>
       <div className="hud hud-pro">
         <div className="who" data-in>
           <h1>Daniel</h1>
-          <p>Computer Science at VIT Chennai, 2026–2030. I build web tools, simulations and small AI assistants.</p>
         </div>
 
-        <Hud label="Professional menu" title="Main menu" hello="Welcome. Pick something to begin." name="Daniel" role="CS student, VIT Chennai" portrait="/portrait-pro.jpg" items={items} tab={{ label: "Stats", body: skills }} footer={<BombMini lc={lc} onOpen={() => setOpen("leetcode")} />} />
+        <Hud label="Professional menu" title="Main menu" hello="Welcome. Pick something to begin." name="Daniel" role="CS, VIT Chennai, 2026–2030" portrait="/portrait-pro.jpg" items={items} footer={<LeetMini lc={lc} onOpen={() => setOpen("leetcode")} />} />
         <p className="sr" role="status">{state ? (state.ok ? `Copied ${state.text}` : `Copy blocked. The address is ${state.text}`) : ""}</p>
         <div className="toast" data-show={Boolean(state)} aria-hidden="true">
           {state ? (state.ok ? `${state.text} copied to your clipboard` : `Copy blocked. Write to ${state.text}`) : ""}
@@ -102,8 +83,8 @@ export function Professional() {
         </Panel>
       )}
       {open === "leetcode" && (
-        <Panel title="LeetCode counter" variant="pro" wide onClose={close}>
-          <BombFull lc={lc} />
+        <Panel title="LeetCode arena" variant="pro" wide onClose={close}>
+          <LeetCard lc={lc} />
         </Panel>
       )}
     </>

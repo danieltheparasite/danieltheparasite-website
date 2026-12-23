@@ -1,6 +1,7 @@
 import * as React from "react"
 import { OLD_SITES } from "@/content"
 import { FaceEggs } from "@/components/FaceEggs"
+import { RealTime } from "@/components/RealTime"
 
 export type Mode = "pro" | "personal"
 
@@ -8,9 +9,17 @@ export type Mode = "pro" | "personal"
 const VW = 1440
 const VH = 1080
 const ROOMS = {
-  pro: { file: "professional", wide: [0.5, 0.3], tall: [0.5, 0.5], egg: { x: 556, y: 201, w: 143, h: 255, href: OLD_SITES.official, label: "A dark frame on the wall" }, me: { x: 600, y: 365, w: 225, h: 250 } },
-  personal: { file: "personal", wide: [0.45, 0.25], tall: [0.36, 0.5], egg: { x: 672, y: 196, w: 148, h: 147, href: OLD_SITES.denial, label: "A red poster on the wall" }, me: { x: 455, y: 393, w: 182, h: 215 } },
+  pro: { file: "professional", wide: [0.5, 0.3], tall: [0.5, 0.5] },
+  personal: { file: "personal", wide: [0.45, 0.25], tall: [0.36, 0.5] },
 } as const
+
+/* Easter eggs all live in the personal room. */
+const DOORS = [
+  { x: 672, y: 196, w: 148, h: 147, href: OLD_SITES.denial, label: "A red poster on the wall" },
+  { x: 668, y: 388, w: 165, h: 72, href: OLD_SITES.official, label: "The subject tag" },
+]
+const ME = { x: 455, y: 393, w: 182, h: 215 }
+const SIGN = { x: 427, y: 170, w: 204, h: 184 }
 
 function useViewport() {
   const read = () => ({ w: document.documentElement.clientWidth, h: window.innerHeight })
@@ -59,11 +68,10 @@ export function Room({ mode, playing, warm }: { mode: Mode; playing: boolean; wa
   const room = ROOMS[mode]
   const [px, py] = tall ? room.tall : room.wide
   const s = Math.max(w / VW, h / VH)
-  const egg = room.egg
   // Where a rectangle of the footage lands on screen.
   const spot = (r: { x: number; y: number; w: number; h: number }) => ({
     left: (w - VW * s) * px + r.x * s,
-    top: (h - VH * s) * py + r.y * s - (tall && mode === "pro" ? h * 0.14 : 0),
+    top: (h - VH * s) * py + r.y * s,
     width: r.w * s,
     height: r.h * s,
   })
@@ -94,17 +102,16 @@ export function Room({ mode, playing, warm }: { mode: Mode; playing: boolean; wa
         })}
         <div className="room-shade" />
       </div>
-      {/* Quiet doors to my older sites. No tooltip on purpose. */}
-      <a
-        key={mode}
-        className="egg"
-        href={egg.href}
-        target="_blank"
-        rel="noreferrer"
-        aria-label={egg.label}
-        style={spot(egg)}
-      />
-      <FaceEggs style={spot(room.me)} />
+      {mode === "personal" && (
+        <>
+          {/* Quiet doors to my older sites. No tooltip on purpose. */}
+          {DOORS.map((d) => (
+            <a key={d.label} className="egg" href={d.href} target="_blank" rel="noreferrer" aria-label={d.label} style={spot(d)} />
+          ))}
+          <RealTime style={spot(SIGN)} />
+          <FaceEggs style={spot(ME)} />
+        </>
+      )}
     </>
   )
 }

@@ -77,12 +77,15 @@ export const EXTRACURRICULARS = [
   { title: "Piano", when: "Grade 5", what: "Trinity College London." },
 ]
 
-export const SHELVES = [
-  { id: "manhwa", title: "Manhwa", native: "만화", colour: "#7c1626", text: "Korean comics. Mostly long vertical scrolls, and “one more chapter” at 2 a.m." },
-  { id: "manga", title: "Manga", native: "漫画", colour: "#2b2523", text: "Japanese comics, read right to left, one panel at a time." },
-  { id: "manhua", title: "Manhua", native: "漫畫", colour: "#4d1f2c", text: "Chinese comics, usually in full colour." },
-  { id: "webnovels", title: "Webnovels", native: "≡", colour: "#8a3a1c", text: "Stories published chapter by chapter online. The long ones are the good ones." },
-]
+export const READING = "Manhwa, manga, manhua and webnovels. Mostly “one more chapter” at 2 a.m."
+
+/* The character sheet on the personal side. Ratings are out of 10. */
+export const CHARACTER = {
+  className: "Night Coder",
+  stats: [["Reading", 10], ["Music", 8], ["Art", 8], ["Code", 8], ["Chess", 6], ["Stamina", 6]] as const,
+  special: "One more chapter",
+  weakness: "Cliffhangers",
+}
 
 export const FACES = [
   "normal", "wrath", "smile", "huge-cry", "excited", "bw", "blush", "sigma", "confused", "heart",

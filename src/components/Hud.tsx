@@ -39,7 +39,7 @@ function Dialogue({ text }: { text: string }) {
   )
 }
 
-export function Hud({ label, title, hello, name, role, portrait, items, tab, footer }: {
+export function Hud({ label, title, hello, name, role, portrait, items, tabs = [], footer }: {
   label: string
   title: string
   hello: string
@@ -47,7 +47,7 @@ export function Hud({ label, title, hello, name, role, portrait, items, tab, foo
   role: string
   portrait: string
   items: Item[]
-  tab: { label: string; body: React.ReactNode }
+  tabs?: { label: string; body: React.ReactNode }[]
   footer?: React.ReactNode
 }) {
   const [at, setAt] = React.useState(0)
@@ -94,11 +94,13 @@ export function Hud({ label, title, hello, name, role, portrait, items, tab, foo
         </div>
       </div>
 
-      <div className="tabs" role="group" aria-label="Menu pages">
-        {["Menu", tab.label].map((t, i) => (
-          <button key={t} type="button" aria-pressed={at === i} onClick={() => { setAt(i); blip("select") }}>{t}</button>
-        ))}
-      </div>
+      {tabs.length > 0 && (
+        <div className="tabs" role="group" aria-label="Menu pages">
+          {["Menu", ...tabs.map((t) => t.label)].map((t, i) => (
+            <button key={t} type="button" aria-pressed={at === i} onClick={() => { setAt(i); blip("select") }}>{t}</button>
+          ))}
+        </div>
+      )}
 
       <div className="screen">
         {/* The menu stays mounted so its keyboard shortcuts keep working. */}
@@ -128,15 +130,10 @@ export function Hud({ label, title, hello, name, role, portrait, items, tab, foo
             )
           })}
         </ul>
-        {at === 1 && <div className="page">{tab.body}</div>}
+        {at > 0 && <div className="page">{tabs[at - 1].body}</div>}
       </div>
       {at === 0 && <Dialogue text={says} />}
       {footer}
-      <p className="controls" aria-hidden="true">
-        <span><kbd>↑</kbd><kbd>↓</kbd> move</span>
-        <span><kbd>Enter</kbd> select</span>
-        <span><kbd>Esc</kbd> back</span>
-      </p>
     </nav>
   )
 }
